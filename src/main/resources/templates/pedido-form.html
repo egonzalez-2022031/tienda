@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${modoEdicion} ? 'Editar Pedido' : 'Nuevo Pedido'"></title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0f172a;
+            color: white;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #01415B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #22c55e;
+            text-decoration: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2 th:text="${modoEdicion} ? 'Editar Pedido' : 'Nuevo Pedido'"></h2>
+
+    <form th:action="${modoEdicion} ? @{/api/pedido/actualizar/{id}(id=${pedido.idPedido})} : @{/api/pedido/guardar}"
+          th:object="${pedido}"
+          method="post">
+
+        <input type="text"
+               placeholder="Fecha (YYYY-MM-DD)"
+               th:field="*{fechaPedido}">
+        <div class="error" th:if="${#fields.hasErrors('fechaPedido')}" th:errors="*{fechaPedido}"></div>
+
+        <input type="number"
+               step="0.01"
+               placeholder="Total"
+               th:field="*{totalPedido}">
+        <div class="error" th:if="${#fields.hasErrors('totalPedido')}" th:errors="*{totalPedido}"></div>
+
+        <input type="number"
+               placeholder="ID Usuario"
+               th:field="*{idUsuario}">
+        <div class="error" th:if="${#fields.hasErrors('idUsuario')}" th:errors="*{idUsuario}"></div>
+
+        <button type="submit"
+                th:text="${modoEdicion} ? 'Actualizar' : 'Guardar'">
+        </button>
+
+    </form>
+
+    <a th:href="@{/api/pedido}">Regresar</a>
+
+</div>
+
+</body>
+</html>

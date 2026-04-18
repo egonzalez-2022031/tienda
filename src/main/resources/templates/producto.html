@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            padding: 30px;
+            color: #e5e7eb;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            text-align: center;
+            color: #f1f5f9;
+            margin-bottom: 25px;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background-color: #22c55e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background-color: #16a34a;
+            transform: scale(1.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #0f172a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #1d4ed8;
+            color: white;
+            padding: 14px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        tbody tr:hover {
+            background-color: #1e293b;
+            transform: scale(1.01);
+        }
+
+        .btn-editar {
+            padding: 6px 12px;
+            background-color: #facc15;
+            color: #1e293b;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .btn-eliminar {
+            padding: 6px 12px;
+            background-color: #ef4444;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .btn-editar:hover {
+            background-color: #eab308;
+            transform: scale(1.05);
+        }
+
+        .btn-eliminar:hover {
+            background-color: #dc2626;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>Lista de Productos</h1>
+
+<a th:href="@{/api/producto/nuevo}">+ Nuevo Producto</a>
+<a th:href="@{/home}"
+   style="
+        display:inline-block;
+        padding:10px 15px;
+        background:#2563eb;
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        margin-bottom:10px;
+   ">
+    ⬅ Volver al Home
+</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>NOMBRE</th>
+        <th>PRECIO</th>
+        <th>STOCK</th>
+        <th>CATEGORÍA</th>
+        <th>ACCIONES</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="producto : ${productos}">
+        <td th:text="${producto.idProducto}"></td>
+        <td th:text="${producto.nombreProducto}"></td>
+        <td th:text="${producto.precioProducto}"></td>
+        <td th:text="${producto.stockProducto}"></td>
+        <td th:text="${producto.idCategoria}"></td>
+        <td>
+            <a class="btn-editar"
+               th:href="@{/api/producto/editar/{id}(id=${producto.idProducto})}">
+                Editar
+            </a>
+
+            <a class="btn-eliminar"
+               th:href="@{/api/producto/eliminar/{id}(id=${producto.idProducto})}">
+                Eliminar
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Categoría</title>
+
+    <style>
+        body {
+              font-family: Arial, sans-serif;
+              margin: 0;
+              height: 100vh;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              background-color: #0f172a;
+              color: white;
+          }
+
+          .box {
+              width: 100%;
+              max-width: 500px;
+              text-align: center;
+              background-color: #1e293b;
+              padding: 20px;
+              border-radius: 10px;
+          }
+
+          input {
+              width: 100%;
+              padding: 10px;
+              margin: 8px 0;
+          }
+
+          button {
+              padding: 10px 15px;
+              background-color: #01415B;
+              color: white;
+              border: none;
+              border-radius: 6px;
+              cursor: pointer;
+          }
+
+          a {
+              display: inline-block;
+              margin-top: 10px;
+              color: #22c55e;
+              text-decoration: none;
+          }
+
+          .error {
+              color: red;
+              font-size: 13px;
+          }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 th:text="${modoEdicion} ? 'Editar Categoría' : 'Nueva Categoría'"></h2>
+
+    <form th:action="${modoEdicion} ? @{'/api/categoria/actualizar/' + ${categoria.idCategoria}} : @{/api/categoria/guardar}"
+          th:object="${categoria}"
+          method="post">
+
+        <label>Nombre</label>
+        <input type="text" th:field="*{nombreCategoria}" required>
+
+        <label>Descripción</label>
+        <textarea th:field="*{descripcionCategoria}"></textarea>
+
+        <button class="btn" type="submit">Guardar</button>
+    </form>
+
+    <a th:href="@{/api/categoria}">Volver</a>
+
+</div>
+
+</body>
+</html>

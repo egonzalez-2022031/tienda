@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            padding: 30px;
+            color: #e5e7eb;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background-color: #22c55e;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #1d4ed8;
+            padding: 12px;
+            color: white;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .btn-editar {
+            background-color: #facc15;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #1e293b;
+        }
+
+        .btn-eliminar {
+            background-color: #ef4444;
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Lista de Pedidos</h1>
+
+<a th:href="@{/api/pedido/nuevo}">+ Nuevo Pedido</a>
+
+<a th:href="@{/home}"
+   style="
+        display:inline-block;
+        padding:10px 15px;
+        background:#2563eb;
+        color:white;
+        text-decoration:none;
+        border-radius:8px;
+        margin-bottom:10px;
+   ">
+    ⬅ Volver al Home
+</a>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>FECHA</th>
+        <th>TOTAL</th>
+        <th>ID USUARIO</th>
+        <th>ACCIONES</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="pedido : ${pedidos}">
+        <td th:text="${pedido.idPedido}"></td>
+        <td th:text="${pedido.fechaPedido}"></td>
+        <td th:text="${pedido.totalPedido}"></td>
+        <td th:text="${pedido.idUsuario}"></td>
+
+        <td>
+            <a class="btn-editar"
+               th:href="@{/api/pedido/editar/{id}(id=${pedido.idPedido})}">
+                Editar
+            </a>
+
+            <a class="btn-eliminar"
+               th:href="@{/api/pedido/eliminar/{id}(id=${pedido.idPedido})}">
+                Eliminar
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

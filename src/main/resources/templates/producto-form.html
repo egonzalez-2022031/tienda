@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${modoEdicion} ? 'Editar Producto' : 'Nuevo Producto'"></title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0f172a;
+            color: white;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #01415B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #22c55e;
+            text-decoration: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2 th:text="${modoEdicion} ? 'Editar Producto' : 'Nuevo Producto'"></h2>
+
+    <form th:action="${modoEdicion} ? @{/api/producto/actualizar/{id}(id=${producto.idProducto})} : @{/api/producto/guardar}"
+          th:object="${producto}"
+          method="post">
+
+        <input type="text" placeholder="Nombre del producto" th:field="*{nombreProducto}">
+        <input type="number" step="0.01" placeholder="Precio" th:field="*{precioProducto}">
+        <input type="number" placeholder="Stock" th:field="*{stockProducto}">
+        <input type="number" placeholder="ID Categoría" th:field="*{idCategoria}">
+
+        <button type="submit"
+                th:text="${modoEdicion} ? 'Actualizar' : 'Guardar'">
+        </button>
+
+    </form>
+
+    <a th:href="@{/api/producto}">Regresar</a>
+
+</div>
+
+</body>
+</html>
